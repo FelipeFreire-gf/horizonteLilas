@@ -758,6 +758,44 @@ export default function Home() {
                   </p>
                 </details>
               ))}
+              <Link
+                href="/conscientizacao/respeito-tambem-e-forca"
+                className={`flex items-center justify-between gap-4 rounded-3xl border p-5 shadow-lg transition hover:-translate-y-1 ${
+                  darkMode
+                    ? "border-purple-800/50 bg-[#2a1a3d] shadow-purple-950/30 hover:bg-[#35204d]"
+                    : "border-purple-100 bg-white shadow-purple-100/60 hover:bg-purple-50"
+                }`}
+              >
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-[0.15em] text-[#C77DFF]">
+                    Aprofundar
+                  </p>
+                  <h3
+                    className={`font-heading mt-1 text-lg font-bold ${
+                      darkMode ? "text-white" : "text-[#4d1a7a]"
+                    }`}
+                  >
+                    Respeito também é uma forma de força
+                  </h3>
+                  <p
+                    className={`mt-2 text-sm leading-6 ${
+                      darkMode ? "text-purple-200" : "text-slate-600"
+                    }`}
+                  >
+                    Conteúdo completo sobre masculinidade saudável, emoções,
+                    respeito e igualdade.
+                  </p>
+                </div>
+                <span
+                  className={`grid size-11 shrink-0 place-items-center rounded-full text-lg font-bold ${
+                    darkMode
+                      ? "bg-purple-900/60 text-purple-100"
+                      : "bg-purple-100 text-[#7B2CBF]"
+                  }`}
+                >
+                  →
+                </span>
+              </Link>
             </div>
           </div>
         </div>
