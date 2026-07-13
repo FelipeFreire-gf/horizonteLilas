@@ -714,17 +714,23 @@ export default function Home() {
           <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="rounded-3xl bg-gradient-to-br from-[#7B2CBF] to-[#C77DFF] p-8 text-white">
               <h3 className="font-heading text-2xl font-bold">
-                Respeito também se aprende
+                A verdadeira masculinidade inspira, não intimida.
               </h3>
               <p className="mt-4 leading-7 text-purple-50">
-                A seção estimula atitudes responsáveis, escuta, empatia e
-                intervenção segura diante de situações de violência.
+                Ser homem não é impor medo, esconder sentimentos ou provar
+                superioridade. A verdadeira masculinidade está no respeito, na
+                empatia, na responsabilidade e na coragem de fazer o que é certo.
               </p>
               <div className="mt-8 rounded-2xl bg-white/15 p-5">
-                <p className="font-bold text-white">Vídeos e campanhas educativas</p>
-                <p className="mt-2 text-sm text-purple-50">
-                  Espaço preparado para incorporar campanhas da escola,
-                  instituições públicas e organizações confiáveis.
+                <p className="leading-7 text-purple-50">
+                  Combater a desigualdade e a violência não é responsabilidade
+                  apenas de quem sofre com elas. Homens também podem fazer parte
+                  da mudança ao se posicionarem contra atitudes machistas,
+                  comentários ofensivos e qualquer forma de desrespeito. Defender
+                  o respeito, apoiar quem precisa e incentivar a igualdade são
+                  formas de contribuir para uma sociedade mais segura e justa. O
+                  silêncio fortalece o problema; a coragem de agir fortalece a
+                  mudança.
                 </p>
               </div>
             </div>
