@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { healthBlocks } from "@/data/health-topics";
+import { securityBlocks } from "@/data/security-topics";
 
 const navItems = [
   { label: "Mulheres na Ciência", shortLabel: "Ciência", href: "#ciencia" },
@@ -69,14 +70,6 @@ const scientists = [
     image: "/scientists/nise-silveira.png",
     text: "Transformou o cuidado em saúde mental ao defender acolhimento, arte e respeito à dignidade humana.",
   },
-];
-
-const supportCards = [
-  "Como identificar situações de violência",
-  "Como ajudar alguém com segurança",
-  "Direitos das vítimas",
-  "Telefones úteis",
-  "Passo a passo para buscar apoio",
 ];
 
 const awarenessQuestions = [
@@ -696,19 +689,23 @@ export default function Home() {
                   Ajuda precisa ser fácil de encontrar
                 </h2>
               </div>
-              <a
-                href="#apoio"
+              <Link
+                href="/seguranca/passo-a-passo-apoio"
                 className="rounded-full bg-[var(--help)] px-7 py-4 text-center font-heading font-bold text-white shadow-lg shadow-green-900/20 transition hover:scale-105"
               >
                 Preciso de ajuda
-              </a>
+              </Link>
             </div>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {supportCards.map((card) => (
-                <article key={card} className="rounded-3xl bg-white/10 p-5">
+              {securityBlocks.map((card) => (
+                <Link
+                  key={card.href}
+                  href={card.href}
+                  className="rounded-3xl bg-white/10 p-5 transition hover:-translate-y-1 hover:bg-white/20"
+                >
                   <p className="text-2xl">🛡️</p>
-                  <h3 className="mt-3 font-bold">{card}</h3>
-                </article>
+                  <h3 className="mt-3 font-bold">{card.title}</h3>
+                </Link>
               ))}
             </div>
           </div>
