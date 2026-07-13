@@ -261,6 +261,138 @@ export const healthTopics: HealthTopic[] = [
       "Pedir ajuda é um ato de coragem.",
     ],
   },
+  {
+    slug: "corpo-feminino",
+    title: "Corpo Feminino",
+    shortDescription:
+      "Por que ainda estamos descobrindo coisas sobre o corpo feminino? Ciência, menstruação, mitos e verdades.",
+    faqQuestion: "Cólica muito forte é sempre normal?",
+    faqAnswer:
+      "Não. Cólicas intensas podem indicar doenças, como a endometriose, e devem ser avaliadas por um profissional de saúde.",
+    intro:
+      "Durante muitos anos, grande parte das pesquisas médicas foi realizada principalmente com homens. Isso fez com que diversas características do corpo feminino fossem pouco estudadas, atrasando descobertas importantes sobre saúde, reprodução e anatomia. Hoje, a ciência está ampliando esses estudos para oferecer diagnósticos mais precisos, tratamentos melhores e mais qualidade de vida para as mulheres.",
+    sections: [
+      {
+        title: "Novas descobertas sobre os nervos do sistema reprodutor",
+        content:
+          "Pesquisas recentes têm aprofundado o conhecimento sobre a rede de nervos da região pélvica e dos órgãos reprodutivos femininos. Um dos maiores avanços foi compreender melhor a anatomia do clitóris, que é muito maior do que sua parte visível e possui milhares de terminações nervosas. Esse conhecimento é importante para melhorar cirurgias ginecológicas, o tratamento de dores pélvicas e os estudos sobre saúde sexual feminina. Essas descobertas mostram que ainda há muito a aprender sobre o corpo da mulher.",
+      },
+      {
+        title: "Entendendo a menstruação",
+        content:
+          "A menstruação acontece quando não ocorre uma gravidez. Durante o ciclo menstrual, o útero se prepara para receber um possível embrião. Se a fecundação não acontece, o revestimento interno do útero (endométrio) é eliminado junto com sangue, formando a menstruação. Cada mulher possui um ciclo diferente, normalmente entre 21 e 35 dias, e pequenas variações podem ser completamente normais.",
+      },
+      {
+        title: "Mitos e verdades",
+        content:
+          "Muita informação circula sobre o ciclo menstrual. Separar mito e verdade ajuda a cuidar melhor da saúde e a buscar ajuda quando necessário.",
+        bullets: [
+          "Mito: \"Menstruação é sangue sujo.\" — Não. O fluxo menstrual é composto por sangue, tecido do endométrio e secreções naturais do organismo.",
+          "Mito: \"Toda mulher menstrua de 28 em 28 dias.\" — Cada organismo funciona de forma diferente. Ciclos entre 21 e 35 dias são considerados normais.",
+          "Mito: \"Cólica muito forte é sempre normal.\" — Cólicas intensas podem indicar doenças, como a endometriose, e devem ser avaliadas por um profissional de saúde.",
+          "Verdade: É possível engravidar durante a menstruação. Embora seja menos comum, isso pode acontecer dependendo da duração do ciclo e do momento da ovulação.",
+          "Verdade: O estresse pode alterar o ciclo menstrual. Mudanças emocionais podem influenciar os hormônios e causar atrasos ou adiantamentos.",
+        ],
+      },
+      {
+        title: "Conhecimento também é cuidado",
+        content:
+          "Conhecer o próprio corpo é um passo importante para a saúde, o bem-estar e a prevenção de doenças. Quanto mais a ciência avança nos estudos sobre o corpo feminino, mais mulheres podem receber diagnósticos precoces, tratamentos adequados e informações baseadas em evidências, ajudando a combater mitos e promover uma saúde mais completa e respeitosa.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Por que o corpo feminino foi menos estudado?",
+        answer:
+          "Por muito tempo, pesquisas médicas priorizaram corpos masculinos. Hoje a ciência amplia estudos sobre anatomia, reprodução e saúde da mulher para melhorar diagnósticos e tratamentos.",
+      },
+      {
+        question: "Ciclos entre 21 e 35 dias são normais?",
+        answer:
+          "Sim. Cada organismo funciona de forma diferente, e pequenas variações podem ser completamente normais. Dúvidas deve ser conversadas com um profissional de saúde.",
+      },
+    ],
+    tips: [
+      "Conhecer o próprio corpo fortalece saúde e prevenção.",
+      "Informação baseada em evidências combate mitos.",
+      "Cólicas intensas merecem avaliação profissional.",
+    ],
+  },
+  {
+    slug: "ser-mulher-ato-politico",
+    title: "Ser Mulher é um Ato Político",
+    shortDescription:
+      "Entenda o que significa a expressão e os conceitos de machismo, misoginia e feminismo.",
+    faqQuestion: "Feminismo quer dizer que mulheres são superiores?",
+    faqAnswer:
+      "Não. O feminismo busca igualdade de direitos e oportunidades entre mulheres e homens.",
+    intro:
+      "A frase \"Ser mulher é um ato político\" não significa que toda mulher precise participar da política ou ter um partido. Ela representa a ideia de que, ao longo da história, as mulheres precisaram lutar para conquistar direitos básicos, como estudar, trabalhar, votar, ocupar espaços de liderança e decidir sobre suas próprias vidas. Ainda hoje, muitas mulheres enfrentam desafios relacionados à desigualdade de gênero, o que faz com que a busca por respeito, segurança e igualdade continue sendo um tema importante para a sociedade.",
+    sections: [
+      {
+        title: "O que é machismo?",
+        content:
+          "O machismo é um conjunto de comportamentos, crenças e atitudes que colocam os homens em posição de superioridade em relação às mulheres. Ele afeta homens e mulheres, pois reforça estereótipos que limitam a liberdade de todos.",
+        bullets: [
+          "Desvalorizar a opinião de uma mulher.",
+          "Dividir tarefas dizendo que \"isso é coisa de homem\" ou \"isso é coisa de mulher\".",
+          "Julgar mulheres por suas roupas ou comportamento.",
+          "Dificultar oportunidades de estudo, trabalho ou liderança.",
+        ],
+      },
+      {
+        title: "O que é misoginia?",
+        content:
+          "A misoginia é o preconceito, desprezo, aversão ou ódio direcionado às mulheres por serem mulheres. É considerada uma forma de discriminação de gênero e pode contribuir para diferentes tipos de violência contra as mulheres.",
+        bullets: [
+          "Ofensas e humilhações.",
+          "Violência física, psicológica ou sexual.",
+          "Assédio.",
+          "Discriminação no ambiente de trabalho ou na escola.",
+          "Ataques e discursos de ódio nas redes sociais.",
+        ],
+      },
+      {
+        title: "O que é feminismo?",
+        content:
+          "O feminismo é um movimento social que busca a igualdade de direitos e oportunidades entre mulheres e homens. Seu objetivo é promover uma sociedade mais justa, onde todas as pessoas tenham os mesmos direitos e oportunidades, independentemente do gênero.",
+        bullets: [
+          "Combate à violência contra as mulheres.",
+          "Igualdade de oportunidades na educação e no trabalho.",
+          "Respeito à autonomia e às escolhas das mulheres.",
+          "Direitos políticos, sociais e econômicos.",
+          "Redução das desigualdades de gênero.",
+        ],
+      },
+      {
+        title: "Como esses temas se relacionam?",
+        content:
+          "Machismo e misoginia contribuem para manter desigualdades e situações de violência contra as mulheres. O feminismo surge como um movimento que busca enfrentar essas desigualdades por meio da conscientização, da defesa dos direitos humanos e da promoção da igualdade. Compreender esses conceitos ajuda a identificar preconceitos, combater informações falsas e construir relações baseadas no respeito e na equidade.",
+      },
+      {
+        title: "Respeito transforma a sociedade",
+        content:
+          "Promover a igualdade de gênero não significa retirar direitos de ninguém. Significa garantir que todas as pessoas possam viver com dignidade, segurança, liberdade e respeito. Conhecimento, diálogo e empatia são ferramentas fundamentais para combater preconceitos e construir uma sociedade mais justa para todos.",
+      },
+    ],
+    faqs: [
+      {
+        question: "\"Ser mulher é um ato político\" significa entrar em um partido?",
+        answer:
+          "Não. A expressão fala sobre a luta histórica por direitos básicos — estudar, trabalhar, votar, liderar e decidir sobre a própria vida — e a continuidade dessa busca por respeito e igualdade.",
+      },
+      {
+        question: "Machismo só prejudica mulheres?",
+        answer:
+          "Não. O machismo reforça estereótipos que limitam a liberdade de homens e mulheres, afetando relações, oportunidades e o bem-estar de todos.",
+      },
+    ],
+    tips: [
+      "Respeito e igualdade não tiram direitos de ninguém.",
+      "Conhecer os conceitos ajuda a combater preconceitos.",
+      "Diálogo e empatia constroem uma sociedade mais justa.",
+    ],
+  },
 ];
 
 export function getHealthTopic(slug: string) {

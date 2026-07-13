@@ -100,7 +100,7 @@ export function HealthTopicPage({ topic }: HealthTopicPageProps) {
             <h2 className="font-heading text-xl font-bold text-[#2d0f4a]">
               Continue explorando
             </h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {otherTopics.map((item) => (
                 <Link
                   key={item.slug}

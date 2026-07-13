@@ -15,7 +15,6 @@ const navItems = [
     href: "#conscientizacao",
   },
   { label: "Rede de Apoio", shortLabel: "Apoio", href: "#apoio" },
-  { label: "Pesquisas", shortLabel: "Pesquisas", href: "#pesquisas" },
 ];
 
 const areas = [
@@ -48,12 +47,6 @@ const areas = [
     title: "Rede de Apoio",
     text: "Contatos, serviços e canais de denúncia.",
     href: "#apoio",
-  },
-  {
-    icon: "📊",
-    title: "Pesquisas e Dados",
-    text: "Resultados escolares apresentados com linguagem simples.",
-    href: "#pesquisas",
   },
 ];
 
@@ -109,12 +102,6 @@ const supportServices = [
   ["Disque 100", "Direitos humanos e violações", "24 horas"],
   ["190", "Polícia Militar em emergência", "24 horas"],
   ["Escola", "Equipe pedagógica e orientação", "Horário escolar"],
-];
-
-const chartData = [
-  ["Conhecem canais de apoio", 68],
-  ["Sabem definir consentimento", 74],
-  ["Querem mais debates na escola", 86],
 ];
 
 const quizzes = [
@@ -364,14 +351,14 @@ export default function Home() {
                 Conheça o Projeto
               </a>
               <a
-                href="#pesquisas"
+                href="#apoio"
                 className={`rounded-full border-2 border-[#7B2CBF] px-7 py-4 text-center font-bold transition hover:-translate-y-1 ${
                   darkMode
                     ? "bg-transparent text-purple-100 hover:bg-white/10"
                     : "bg-white text-[#7B2CBF] hover:bg-purple-50"
                 }`}
               >
-                Responder Pesquisa
+                Rede de Apoio
               </a>
             </div>
           </div>
@@ -392,8 +379,8 @@ export default function Home() {
               </h2>
               <p className="mt-4 leading-7 text-purple-50">
                 Além de informar, aproximamos jovens de temas essenciais com
-                linguagem acessível, quizzes, pesquisas e orientações práticas
-                para agir com empatia e responsabilidade no dia a dia escolar.
+                linguagem acessível, quizzes e orientações práticas para agir
+                com empatia e responsabilidade no dia a dia escolar.
               </p>
               <div className="mt-8 grid grid-cols-3 gap-3">
                 {["Respeito", "Saúde", "Apoio"].map((item) => (
@@ -848,64 +835,6 @@ export default function Home() {
                   </p>
                 </article>
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="pesquisas" className="px-4 py-16">
-        <div className="mx-auto max-w-7xl">
-          <SectionTitle
-            eyebrow="Pesquisas e Dados"
-            title="Resultados escolares em linguagem acessível"
-            darkMode={darkMode}
-          />
-          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <div
-              className={`rounded-[2rem] border p-6 shadow-lg ${
-                darkMode
-                  ? "border-purple-800/50 bg-[#2a1a3d] shadow-purple-950/30"
-                  : "border-purple-100 bg-white shadow-purple-100/70"
-              }`}
-            >
-              <h3
-                className={`font-heading text-2xl font-bold ${
-                  darkMode ? "text-white" : "text-[#2d0f4a]"
-                }`}
-              >
-                Gráfico de barras
-              </h3>
-              <div className="mt-6 space-y-5">
-                {chartData.map(([label, value]) => (
-                  <div key={label}>
-                    <div className="mb-2 flex justify-between text-sm font-bold">
-                      <span className={darkMode ? "text-purple-100" : "text-slate-800"}>
-                        {label}
-                      </span>
-                      <span className="text-[#C77DFF]">{value}%</span>
-                    </div>
-                    <div className={`h-4 rounded-full ${darkMode ? "bg-purple-900/60" : "bg-purple-100"}`}>
-                      <div
-                        className="h-4 rounded-full bg-gradient-to-r from-[#7B2CBF] to-[#C77DFF]"
-                        style={{ width: `${value}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className={`mt-6 leading-7 ${darkMode ? "text-purple-100" : "text-slate-600"}`}>
-                Os dados mostram onde a comunidade escolar já tem informação e
-                onde campanhas educativas podem ser reforçadas.
-              </p>
-            </div>
-            <div className="rounded-[2rem] bg-[#32104f] p-6 text-white shadow-lg shadow-purple-200">
-              <h3 className="font-heading text-2xl font-bold text-white">Gráfico de pizza</h3>
-              <div className="mx-auto my-8 size-48 rounded-full bg-[conic-gradient(#C77DFF_0_58%,#7B2CBF_58%_82%,#efe1ff_82%_100%)]" />
-              <div className="space-y-3 text-sm text-purple-50">
-                <p><span className="mr-2 inline-block size-3 rounded-full bg-[#C77DFF]" />Preferem rodas de conversa</p>
-                <p><span className="mr-2 inline-block size-3 rounded-full bg-[#7B2CBF]" />Preferem material digital</p>
-                <p><span className="mr-2 inline-block size-3 rounded-full bg-[#efe1ff]" />Preferem campanhas impressas</p>
-              </div>
             </div>
           </div>
         </div>
