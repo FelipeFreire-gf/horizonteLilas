@@ -29,4 +29,11 @@ npm run lint   # verificação de código
 
 ## Deploy na Vercel
 
-O projeto está na raiz do repositório. Ao importar na Vercel, deixe o **Root Directory** vazio (padrão) e faça o redeploy.
+O projeto está na raiz do repositório. Ao importar na Vercel:
+
+1. **Root Directory:** deixe vazio
+2. **Framework Preset:** Next.js
+3. **Output Directory:** deixe vazio (não use `.next` nem `public`)
+4. Faça **Redeploy** sem cache
+
+Se o build passar mas o site mostrar 404, quase sempre é o Framework Preset em "Other" ou Output Directory configurado errado.
