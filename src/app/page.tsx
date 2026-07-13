@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { healthBlocks } from "@/data/health-topics";
+import { scientists } from "@/data/scientists";
 import { securityBlocks } from "@/data/security-topics";
 
 const navItems = [
@@ -48,27 +49,6 @@ const areas = [
     title: "Rede de Apoio",
     text: "Contatos, serviços e canais de denúncia.",
     href: "#apoio",
-  },
-];
-
-const scientists = [
-  {
-    name: "Jaqueline Goes de Jesus",
-    area: "Biomedicina e genética",
-    image: "/scientists/jaqueline-goes.png",
-    text: "Participou do sequenciamento do genoma do coronavírus no Brasil, fortalecendo a resposta científica nacional.",
-  },
-  {
-    name: "Sônia Guimarães",
-    area: "Física",
-    image: "/scientists/sonia-guimaraes.png",
-    text: "Primeira mulher negra brasileira doutora em Física, referência em educação científica e representatividade.",
-  },
-  {
-    name: "Nise da Silveira",
-    area: "Psiquiatria",
-    image: "/scientists/nise-silveira.png",
-    text: "Transformou o cuidado em saúde mental ao defender acolhimento, arte e respeito à dignidade humana.",
   },
 ];
 
@@ -447,6 +427,17 @@ export default function Home() {
             title="Referências que inspiram novas trajetórias"
             darkMode={darkMode}
           />
+          <p
+            className={`mb-8 w-full text-base leading-8 sm:text-lg ${
+              darkMode ? "text-purple-100" : "text-slate-700"
+            }`}
+          >
+            Jaqueline Goes de Jesus, Sônia Guimarães e Nise da Silveira
+            representam a força das mulheres brasileiras na ciência. Mesmo em
+            épocas e áreas diferentes, todas desafiaram limites, produziram
+            conhecimento e utilizaram suas descobertas para transformar vidas e
+            contribuir para uma sociedade mais justa e consciente.
+          </p>
           <div className="grid gap-5 md:grid-cols-3">
             {scientists.map((scientist) => (
               <article
@@ -477,17 +468,18 @@ export default function Home() {
                   {scientist.area}
                 </p>
                 <p className={`mt-4 leading-7 ${darkMode ? "text-purple-100" : "text-slate-600"}`}>
-                  {scientist.text}
+                  {scientist.shortText}
                 </p>
-                <button
-                  className={`mt-5 rounded-full px-5 py-3 font-bold transition ${
+                <Link
+                  href={`/ciencia/${scientist.slug}`}
+                  className={`mt-5 inline-block rounded-full px-5 py-3 font-bold transition ${
                     darkMode
                       ? "bg-purple-900/60 text-purple-100 hover:bg-[#C77DFF] hover:text-white"
                       : "bg-purple-100 text-[#7B2CBF] hover:bg-[#C77DFF] hover:text-white"
                   }`}
                 >
                   Saiba mais
-                </button>
+                </Link>
               </article>
             ))}
           </div>
