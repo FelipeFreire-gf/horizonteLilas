@@ -17,6 +17,44 @@ const navItems = [
   { label: "Rede de Apoio", shortLabel: "Apoio", href: "#apoio" },
 ];
 
+const pillars = [
+  {
+    title: "Respeito",
+    icon: "❤",
+    before: "Promovendo o respeito às diferenças e a cultura da ",
+    bold: "empatia",
+    after: ".",
+  },
+  {
+    title: "Igualdade",
+    icon: "=",
+    before: "Todos têm os mesmos direitos. Igualdade é construir juntos.",
+    bold: "",
+    after: "",
+  },
+  {
+    title: "Saúde",
+    icon: "♥",
+    before: "Cuidar da mente e do corpo é essencial. Você importa!",
+    bold: "",
+    after: "",
+  },
+  {
+    title: "Segurança",
+    icon: "🛡",
+    before: "Informação e prevenção para um ambiente seguro para todos.",
+    bold: "",
+    after: "",
+  },
+  {
+    title: "Cidadania",
+    icon: "👥",
+    before: "Participar, informar-se e transformar a realidade ",
+    bold: "ao seu redor",
+    after: ".",
+  },
+];
+
 const areas = [
   {
     icon: "🔬",
@@ -314,84 +352,125 @@ export default function Home() {
 
       <section
         id="inicio"
-        className={`relative overflow-hidden px-4 py-12 sm:py-16 ${
-          darkMode ? "bg-[#1a0f28]" : "bg-white"
+        className={`relative overflow-hidden ${
+          darkMode ? "bg-[#1a0f28]" : "bg-[#f4ecff]"
         }`}
       >
         <div
-          className={`absolute inset-0 -z-10 ${
+          className={`absolute inset-0 ${
             darkMode
-              ? "bg-[radial-gradient(circle_at_top_left,#3d2060,transparent_45%),radial-gradient(circle_at_bottom_right,#2a1840,transparent_35%)]"
-              : "bg-[radial-gradient(circle_at_top_left,#ead4ff,transparent_35%),radial-gradient(circle_at_bottom_right,#f4e8ff,transparent_30%)]"
+              ? "bg-gradient-to-br from-[#2a1540] via-[#3d2060] to-[#4a2868]"
+              : "bg-gradient-to-br from-[#f7efff] via-[#efe4ff] to-[#e4d4ff]"
           }`}
         />
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <div>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pb-20 pt-10 sm:pb-24 sm:pt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-6 lg:pb-28">
+          <div className="relative z-10 max-w-xl">
             <h1
-              className={`font-heading max-w-4xl text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl lg:text-6xl ${
-                darkMode ? "text-white" : "text-[#2d0f4a]"
+              className={`font-heading text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl ${
+                darkMode ? "text-white" : "text-[#5b1f8f]"
               }`}
             >
-              Informação que protege. Respeito que transforma.
+              O Horizonte Lilás
             </h1>
             <p
-              className={`mt-6 max-w-2xl text-lg leading-8 ${
-                darkMode ? "text-purple-100" : "text-slate-700"
+              className={`mt-4 text-lg font-medium leading-8 sm:text-xl ${
+                darkMode ? "text-purple-100" : "text-[#6b3a9a]"
               }`}
             >
-              O Horizonte Lilás reúne informações confiáveis sobre respeito,
-              igualdade, saúde, segurança e cidadania, incentivando a prevenção
-              da violência e a construção de um ambiente escolar mais acolhedor.
+              informação, respeito e acolhimento constroem um futuro melhor.
             </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <p
+              className={`mt-5 text-base leading-7 sm:text-[17px] ${
+                darkMode ? "text-purple-200" : "text-[#5a3d78]"
+              }`}
+            >
+              Conscientização, apoio para jovens e pesquisas científicas. Aqui
+              você encontra informações confiáveis sobre respeito, igualdade,
+              saúde, segurança e cidadania, incentivando a prevenção da violência
+              e a construção de um ambiente escolar mais acolhedor e informado.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href="#ciencia"
-                className="rounded-full bg-[#7B2CBF] px-7 py-4 text-center font-bold text-white shadow-xl shadow-purple-300/50 transition hover:-translate-y-1 hover:bg-[#6823a3]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B2CBF] px-6 py-3.5 text-center font-bold text-white shadow-lg shadow-purple-300/40 transition hover:-translate-y-0.5 hover:bg-[#6823a3]"
               >
-                Conheça o Projeto
+                <span aria-hidden>📖</span>
+                Saiba Mais
               </a>
               <a
                 href="#apoio"
-                className={`rounded-full border-2 border-[#7B2CBF] px-7 py-4 text-center font-bold transition hover:-translate-y-1 ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#7B2CBF] px-6 py-3.5 text-center font-bold transition hover:-translate-y-0.5 ${
                   darkMode
                     ? "bg-transparent text-purple-100 hover:bg-white/10"
                     : "bg-white text-[#7B2CBF] hover:bg-purple-50"
                 }`}
               >
-                Rede de Apoio
+                <span aria-hidden>▶</span>
+                Como Podemos Ajudar
               </a>
             </div>
           </div>
 
-          <div
-            className={`rounded-[2rem] border p-5 shadow-2xl ${
-              darkMode
-                ? "border-purple-800/50 bg-[#2a1a3d] shadow-purple-950/40"
-                : "border-purple-100 bg-white shadow-purple-200/60"
-            }`}
-          >
-            <div className="rounded-[1.5rem] bg-gradient-to-br from-[#7B2CBF] to-[#C77DFF] p-6 text-white">
-              <p className="text-sm font-semibold uppercase tracking-[0.3em]">
-                Ambiente escolar
-              </p>
-              <h2 className="font-heading mt-4 text-3xl font-bold">
-                Jovem, acessível e confiável
-              </h2>
-              <p className="mt-4 leading-7 text-purple-50">
-                Além de informar, aproximamos jovens de temas essenciais com
-                linguagem acessível, quizzes e orientações práticas para agir
-                com empatia e responsabilidade no dia a dia escolar.
-              </p>
-              <div className="mt-8 grid grid-cols-3 gap-3">
-                {["Respeito", "Saúde", "Apoio"].map((item) => (
-                  <div key={item} className="rounded-2xl bg-white/15 p-4">
-                    <p className="text-2xl">✦</p>
-                    <p className="mt-2 text-sm font-bold">{item}</p>
-                  </div>
-                ))}
-              </div>
+          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] sm:aspect-[16/11] lg:rounded-[2.5rem]">
+              <Image
+                src="/hero-youth.jpg"
+                alt="Jovens olhando juntos para o horizonte ao pôr do sol"
+                fill
+                priority
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 52vw"
+              />
             </div>
           </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 leading-none">
+          <svg
+            viewBox="0 0 1440 90"
+            preserveAspectRatio="none"
+            className={`block h-14 w-full sm:h-16 lg:h-20 ${
+              darkMode ? "text-[#12081c]" : "text-white"
+            }`}
+            aria-hidden
+          >
+            <path
+              fill="currentColor"
+              d="M0,48 C240,96 480,0 720,32 C960,64 1200,96 1440,40 L1440,90 L0,90 Z"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <section
+        className={`px-4 py-10 sm:py-12 ${
+          darkMode ? "bg-[#12081c]" : "bg-white"
+        }`}
+      >
+        <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
+          {pillars.map((pillar) => (
+            <article key={pillar.title} className="text-center lg:text-left">
+              <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#7B2CBF] text-2xl font-bold text-white shadow-md shadow-purple-200/50 lg:mx-0">
+                {pillar.icon}
+              </div>
+              <h3
+                className={`font-heading mt-4 text-lg font-bold ${
+                  darkMode ? "text-white" : "text-[#4d1a7a]"
+                }`}
+              >
+                {pillar.title}
+              </h3>
+              <p
+                className={`mt-2 text-sm leading-6 ${
+                  darkMode ? "text-purple-200" : "text-slate-600"
+                }`}
+              >
+                {pillar.before}
+                {pillar.bold ? <strong>{pillar.bold}</strong> : null}
+                {pillar.after}
+              </p>
+            </article>
+          ))}
         </div>
       </section>
 
