@@ -167,6 +167,7 @@ const quizzes = [
 
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizAnswer, setQuizAnswer] = useState<number | null>(null);
@@ -211,62 +212,116 @@ export default function Home() {
             : "border-purple-100 bg-white/95"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 lg:gap-3">
-          <a
-            href="#inicio"
-            className={`font-heading shrink-0 text-base font-bold sm:text-lg ${
-              darkMode ? "text-white" : "text-[#2d0f4a]"
-            }`}
-          >
-            Horizonte Lilás
-          </a>
-
-          <nav className="flex min-w-0 flex-1 flex-nowrap items-center justify-center gap-0.5 text-[10px] font-semibold sm:text-[11px] md:text-xs lg:gap-1 xl:text-sm 2xl:gap-1.5 2xl:text-sm">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`shrink-0 whitespace-nowrap rounded-full px-1.5 py-1.5 transition sm:px-2 xl:px-2.5 ${
-                  darkMode
-                    ? "text-purple-100 hover:bg-white/10 hover:text-white"
-                    : "text-slate-800 hover:bg-purple-100 hover:text-[#7B2CBF]"
-                }`}
-              >
-                <span className="2xl:hidden">{item.shortLabel}</span>
-                <span className="hidden 2xl:inline">{item.label}</span>
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <label className="relative hidden md:block lg:w-28 xl:w-44">
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm">
-                🔎
-              </span>
-              <input
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Pesquisar"
-                className={`w-full rounded-full border px-9 py-2 text-sm outline-none transition focus:border-[#7B2CBF] focus:ring-4 focus:ring-purple-100 ${
-                  darkMode
-                    ? "border-white/20 bg-white/10 text-white placeholder:text-purple-200"
-                    : "border-purple-100 bg-white text-slate-900 placeholder:text-slate-400"
-                }`}
-              />
-            </label>
-            <button
-              type="button"
-              onClick={() => setDarkMode((mode) => !mode)}
-              className={`grid size-10 place-items-center rounded-full text-lg transition ${
-                darkMode
-                  ? "bg-white/10 hover:bg-white/20"
-                  : "bg-purple-100 hover:bg-[#C77DFF]"
+        <div className="mx-auto max-w-7xl px-4 py-3">
+          <div className="flex items-center justify-between gap-3 lg:gap-4">
+            <a
+              href="#inicio"
+              onClick={() => setMenuOpen(false)}
+              className={`font-heading shrink-0 text-base font-bold sm:text-lg ${
+                darkMode ? "text-white" : "text-[#2d0f4a]"
               }`}
-              aria-label="Alternar modo claro e escuro"
             >
-              {darkMode ? "☀️" : "🌙"}
-            </button>
+              Horizonte Lilás
+            </a>
+
+            <nav className="hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-0.5 text-[11px] font-semibold lg:flex md:text-xs xl:gap-1 xl:text-sm 2xl:gap-1.5 2xl:text-sm">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1.5 transition xl:px-2.5 ${
+                    darkMode
+                      ? "text-purple-100 hover:bg-white/10 hover:text-white"
+                      : "text-slate-800 hover:bg-purple-100 hover:text-[#7B2CBF]"
+                  }`}
+                >
+                  <span className="2xl:hidden">{item.shortLabel}</span>
+                  <span className="hidden 2xl:inline">{item.label}</span>
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-2">
+              <label className="relative hidden lg:block lg:w-28 xl:w-44">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm">
+                  🔎
+                </span>
+                <input
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Pesquisar"
+                  className={`w-full rounded-full border px-9 py-2 text-sm outline-none transition focus:border-[#7B2CBF] focus:ring-4 focus:ring-purple-100 ${
+                    darkMode
+                      ? "border-white/20 bg-white/10 text-white placeholder:text-purple-200"
+                      : "border-purple-100 bg-white text-slate-900 placeholder:text-slate-400"
+                  }`}
+                />
+              </label>
+              <button
+                type="button"
+                onClick={() => setDarkMode((mode) => !mode)}
+                className={`grid size-10 place-items-center rounded-full text-lg transition ${
+                  darkMode
+                    ? "bg-white/10 hover:bg-white/20"
+                    : "bg-purple-100 hover:bg-[#C77DFF]"
+                }`}
+                aria-label="Alternar modo claro e escuro"
+              >
+                {darkMode ? "☀️" : "🌙"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((open) => !open)}
+                className={`grid size-10 place-items-center rounded-full text-xl font-bold transition lg:hidden ${
+                  darkMode
+                    ? "bg-white/10 hover:bg-white/20"
+                    : "bg-purple-100 text-[#7B2CBF] hover:bg-[#C77DFF] hover:text-white"
+                }`}
+                aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+                aria-expanded={menuOpen}
+              >
+                {menuOpen ? "✕" : "☰"}
+              </button>
+            </div>
           </div>
+
+          {menuOpen && (
+            <nav
+              className={`mt-4 flex flex-col gap-1 border-t pt-4 lg:hidden ${
+                darkMode ? "border-white/10" : "border-purple-100"
+              }`}
+            >
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`rounded-xl px-3 py-3 text-sm font-semibold transition ${
+                    darkMode
+                      ? "text-purple-100 hover:bg-white/10"
+                      : "text-slate-800 hover:bg-purple-50"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              ))}
+              <label className="relative mt-2 block">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm">
+                  🔎
+                </span>
+                <input
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Pesquisar"
+                  className={`w-full rounded-full border px-9 py-3 text-sm outline-none transition focus:border-[#7B2CBF] focus:ring-4 focus:ring-purple-100 ${
+                    darkMode
+                      ? "border-white/20 bg-white/10 text-white placeholder:text-purple-200"
+                      : "border-purple-100 bg-white text-slate-900 placeholder:text-slate-400"
+                  }`}
+                />
+              </label>
+            </nav>
+          )}
         </div>
       </header>
 
@@ -286,7 +341,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <h1
-              className={`font-heading max-w-4xl text-4xl font-extrabold leading-tight sm:text-6xl ${
+              className={`font-heading max-w-4xl text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl lg:text-6xl ${
                 darkMode ? "text-white" : "text-[#2d0f4a]"
               }`}
             >
@@ -488,27 +543,14 @@ export default function Home() {
               {currentQuiz.question}
             </p>
 
-            <div className="mt-10 flex items-center justify-between gap-3 sm:mt-12 sm:gap-4">
-              <button
-                type="button"
-                onClick={() => changeQuiz("prev")}
-                className={`grid size-10 shrink-0 place-items-center rounded-full text-lg font-bold transition sm:size-11 ${
-                  darkMode
-                    ? "bg-purple-900/60 text-purple-100 hover:bg-[#7B2CBF]"
-                    : "bg-purple-100 text-[#7B2CBF] hover:bg-[#C77DFF] hover:text-white"
-                }`}
-                aria-label="Quiz anterior"
-              >
-                ←
-              </button>
-
-              <div className="flex flex-1 flex-wrap items-center justify-center gap-2 sm:flex-nowrap sm:gap-3">
+            <div className="mt-10 space-y-6 sm:mt-12">
+              <div className="flex flex-col gap-3 lg:hidden">
                 {currentQuiz.options.map((answer, index) => (
                   <button
                     key={answer}
                     type="button"
                     onClick={() => setQuizAnswer(index)}
-                    className={`rounded-2xl border px-3 py-2.5 text-center text-xs font-semibold transition sm:px-4 sm:py-3 sm:text-sm ${
+                    className={`w-full rounded-2xl border px-4 py-3 text-center text-sm font-semibold transition ${
                       quizAnswer === index
                         ? index === currentQuiz.correctIndex
                           ? darkMode
@@ -527,18 +569,66 @@ export default function Home() {
                 ))}
               </div>
 
-              <button
-                type="button"
-                onClick={() => changeQuiz("next")}
-                className={`grid size-10 shrink-0 place-items-center rounded-full text-lg font-bold transition sm:size-11 ${
-                  darkMode
-                    ? "bg-purple-900/60 text-purple-100 hover:bg-[#7B2CBF]"
-                    : "bg-purple-100 text-[#7B2CBF] hover:bg-[#C77DFF] hover:text-white"
-                }`}
-                aria-label="Próximo quiz"
-              >
-                →
-              </button>
+              <div className="flex items-center justify-between gap-3 lg:justify-center">
+                <button
+                  type="button"
+                  onClick={() => changeQuiz("prev")}
+                  className={`grid size-10 shrink-0 place-items-center rounded-full text-lg font-bold transition sm:size-11 ${
+                    darkMode
+                      ? "bg-purple-900/60 text-purple-100 hover:bg-[#7B2CBF]"
+                      : "bg-purple-100 text-[#7B2CBF] hover:bg-[#C77DFF] hover:text-white"
+                  }`}
+                  aria-label="Quiz anterior"
+                >
+                  ←
+                </button>
+
+                <div className="hidden flex-1 flex-nowrap items-center justify-center gap-3 lg:flex">
+                  {currentQuiz.options.map((answer, index) => (
+                    <button
+                      key={answer}
+                      type="button"
+                      onClick={() => setQuizAnswer(index)}
+                      className={`rounded-2xl border px-4 py-3 text-center text-sm font-semibold transition ${
+                        quizAnswer === index
+                          ? index === currentQuiz.correctIndex
+                            ? darkMode
+                              ? "border-green-400 bg-green-900/40 text-green-100"
+                              : "border-green-500 bg-green-50 text-green-800"
+                            : darkMode
+                              ? "border-red-400 bg-red-900/40 text-red-100"
+                              : "border-red-400 bg-red-50 text-red-800"
+                          : darkMode
+                            ? "border-purple-700 bg-[#1e1230] text-purple-100 hover:bg-[#35204d]"
+                            : "border-purple-100 text-slate-800 hover:bg-purple-50"
+                      }`}
+                    >
+                      {answer}
+                    </button>
+                  ))}
+                </div>
+
+                <span
+                  className={`text-sm font-bold lg:hidden ${
+                    darkMode ? "text-purple-200" : "text-slate-600"
+                  }`}
+                >
+                  {quizIndex + 1}/{quizzes.length}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => changeQuiz("next")}
+                  className={`grid size-10 shrink-0 place-items-center rounded-full text-lg font-bold transition sm:size-11 ${
+                    darkMode
+                      ? "bg-purple-900/60 text-purple-100 hover:bg-[#7B2CBF]"
+                      : "bg-purple-100 text-[#7B2CBF] hover:bg-[#C77DFF] hover:text-white"
+                  }`}
+                  aria-label="Próximo quiz"
+                >
+                  →
+                </button>
+              </div>
             </div>
 
             {quizAnswer !== null && (
@@ -832,7 +922,7 @@ export default function Home() {
               darkMode ? "text-purple-200" : "text-slate-600"
             }`}
           >
-            <p className="whitespace-nowrap">
+            <p className="lg:whitespace-nowrap">
               Projeto Horizonte, um projeto de alunos do ensino médio para conscientização, apoio para jovens e pesquisas científicas.
             </p>
             <p>
